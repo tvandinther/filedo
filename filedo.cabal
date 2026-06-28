@@ -43,6 +43,7 @@ library
   build-depends:
       Glob
     , aeson
+    , async
     , base >=4.7 && <5
     , bytestring
     , containers
@@ -50,6 +51,7 @@ library
     , filepath >=1.4.2.2 && <1.4.100
     , megaparsec
     , optparse-applicative
+    , process
     , stache
     , text
     , transformers
@@ -78,6 +80,7 @@ executable filedo
   build-depends:
       Glob
     , aeson
+    , async
     , base >=4.7 && <5
     , bytestring
     , containers
@@ -86,6 +89,7 @@ executable filedo
     , filepath >=1.4.2.2 && <1.4.100
     , megaparsec
     , optparse-applicative
+    , process
     , stache
     , text
     , transformers
@@ -106,6 +110,7 @@ test-suite filedo-test
   build-depends:
       Glob
     , aeson
+    , async
     , base >=4.7 && <5
     , bytestring
     , containers
@@ -114,6 +119,7 @@ test-suite filedo-test
     , filepath >=1.4.2.2 && <1.4.100
     , megaparsec
     , optparse-applicative
+    , process
     , stache
     , text
     , transformers

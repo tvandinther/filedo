@@ -1,9 +1,14 @@
 module Types.Command
   ( Cmd (..),
     Command (..),
+    ExecOpts (..),
+    ExecCmd (..),
+    defaultExecOpts,
     printCmd,
     prettyPrintCmd,
     prettyPrintCommand,
+    printExecCmd,
+    prettyPrintExecCmd,
   )
 where
 
@@ -23,6 +28,27 @@ instance FromJSON Command where
   parseJSON (YAML.Array xs) = Command <$> Prelude.mapM YAML.parseJSON (toList xs)
   parseJSON _ = fail "Command must be a string or an array of strings"
 
+data ExecOpts = ExecOpts
+  { eoIgnoreErrors :: Bool
+  , eoUseStdIn :: Bool
+  , eoParallelise :: Bool
+  }
+  deriving (Show)
+
+defaultExecOpts :: ExecOpts
+defaultExecOpts =
+  ExecOpts
+    { eoIgnoreErrors = False
+    , eoUseStdIn = False
+    , eoParallelise = False
+    }
+
+data ExecCmd = ExecCmd
+  { ecCmd :: Cmd
+  , ecOpts :: ExecOpts
+  }
+  deriving (Show)
+
 printCmd :: Cmd -> String
 printCmd (Unscoped c) = unwords $ unCommand c
 printCmd (Scoped (FileScoped _ c)) = unwords (unCommand c)
@@ -33,3 +59,9 @@ prettyPrintCmd (Scoped (FileScoped s c)) = s ++ ": " ++ prettyPrintCommand c
 
 prettyPrintCommand :: Command -> String
 prettyPrintCommand (Command cs) = unwords cs
+
+printExecCmd :: ExecCmd -> String
+printExecCmd = printCmd . ecCmd
+
+prettyPrintExecCmd :: ExecCmd -> String
+prettyPrintExecCmd = prettyPrintCmd . ecCmd
